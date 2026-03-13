@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Partner B2 — Lesson 1.1 Workplace Culture</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f5f4f0; --surface:#fff; --border:#e0ddd6;
+    --text:#1a1a1a; --muted:#6b6760;
+    --accent:#1d4ed8; --accent-light:#eff6ff;
+    --ok:#15803d; --ok-light:#f0fdf4;
+    --err:#b91c1c; --err-light:#fef2f2;
+    --tag:#f1f0ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6}
+
+  /* HEADER */
+  .ph{background:var(--text);color:#fff;padding:40px 0 0}
+  .inner{max-width:820px;margin:0 auto;padding:0 24px}
+  .ctag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:10px}
+  .ph h1{font-family:'DM Serif Display',serif;font-size:2rem;font-weight:400;color:#fff;margin-bottom:4px}
+  .psub{font-size:13px;color:#9ca3af;font-weight:300;margin-bottom:28px}
+
+  /* TABS */
+  .tab-bar{display:none;border-top:1px solid rgba(255,255,255,.12)}
+  .tb{padding:14px 26px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:#9ca3af;background:transparent;border:none;cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+  .tb:hover{color:#fff}
+  .tb.active{color:#fff;border-bottom-color:#fff}
+  .tc{font-size:11px;margin-left:5px;color:#4ade80;display:none}
+  .tb.done .tc{display:inline}
+
+  /* LOGIN */
+  #ls{max-width:820px;margin:48px auto;padding:0 24px}
+  .lc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:40px}
+  .lc h2{font-family:'DM Serif Display',serif;font-size:1.4rem;font-weight:400;margin-bottom:8px}
+  .lc p{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .lc input{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:border-color .2s;margin-bottom:16px}
+  .lc input:focus{border-color:var(--accent)}
+  .btnp{background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer}
+  .btnp:hover{background:#1e40af}
+
+  /* MAIN */
+  #mc{display:none}
+  .cw{max-width:820px;margin:0 auto;padding:32px 24px 80px}
+
+  /* STUDENT BAR */
+  .sbar{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 18px;margin-bottom:24px;font-size:13px;color:var(--muted)}
+  .sbar strong{color:var(--text)}
+  .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;flex-shrink:0}
+
+  /* PROGRESS */
+  .pgbar{display:flex;gap:4px;margin-bottom:28px}
+  .pgs{flex:1;height:3px;background:var(--border);border-radius:2px;transition:background .3s}
+  .pgs.active{background:var(--accent)}
+  .pgs.done{background:#22c55e}
+
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+
+  /* SECTION */
+  .sec{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:20px}
+  .slbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .stit{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;margin-bottom:6px}
+  .sins{font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+
+  /* GRAMMAR BOX */
+  .gbox{background:#f0f4ff;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:20px;font-size:13.5px;line-height:1.8}
+  .gbox strong{display:block;margin-bottom:4px;font-size:13px}
+  .gex{font-family:monospace;font-size:13px;color:var(--accent);margin-top:6px}
+  .gex b{font-weight:800;text-transform:uppercase}
+
+  /* WORD BOX */
+  .wbox{background:var(--tag);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:13.5px;line-height:2}
+  .wbox span{display:inline-block;background:#fff;border:1px solid var(--border);border-radius:5px;padding:1px 10px;margin:2px 4px;color:var(--text);font-weight:500}
+
+  /* EX ITEMS */
+  .ei{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .ei:last-child{border-bottom:none}
+  .en{min-width:22px;font-size:12px;font-weight:600;color:var(--muted);padding-top:10px}
+  .et{flex:1;font-size:14px;line-height:1.8;padding-top:8px}
+  .et input[type=text]{border:none;border-bottom:1.5px solid var(--border);background:transparent;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--accent);font-weight:500;width:160px;outline:none;padding:0 4px 2px;transition:border-color .2s}
+  .et input[type=text]:focus{border-color:var(--accent)}
+  .et input[type=text].ok{border-color:var(--ok);color:var(--ok)}
+  .et input[type=text].er{border-color:var(--err);color:var(--err)}
+
+  /* OPEN TEXT */
+  .ota{width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;resize:vertical;outline:none;transition:border-color .2s;color:var(--text);margin-top:8px}
+  .ota:focus{border-color:var(--accent)}
+
+  /* CHOICE BUTTONS */
+  .cg{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+  .cb{background:var(--tag);border:1.5px solid var(--border);border-radius:6px;padding:3px 12px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .15s;color:var(--text)}
+  .cb:hover{border-color:var(--accent);color:var(--accent)}
+  .cb.sel{background:var(--accent-light);border-color:var(--accent);color:var(--accent);font-weight:500}
+  .cb.ok{background:var(--ok-light)!important;border-color:var(--ok)!important;color:var(--ok)!important}
+  .cb.er{background:var(--err-light)!important;border-color:var(--err)!important;color:var(--err)!important}
+
+  /* DIALOGUE */
+  .dlg{background:var(--tag);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:18px 20px;margin-bottom:20px;font-size:14px;line-height:2}
+  .dlg p{margin-bottom:8px}
+  .dlg p:last-child{margin-bottom:0}
+  .shr{font-weight:600;margin-right:6px}
+  .shr-hr{color:var(--accent)}
+  .shr-i{color:var(--muted)}
+
+  /* MATCHING SELECT */
+  .mrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .mrow:last-child{border-bottom:none}
+  .mnum{min-width:18px;font-size:12px;font-weight:600;color:var(--muted)}
+  .mword{flex:1}
+  .msel{border:1.5px solid var(--border);border-radius:6px;padding:5px 8px;font-family:'DM Sans',sans-serif;font-size:13px;background:#fff;outline:none;cursor:pointer}
+  .msel:focus{border-color:var(--accent)}
+  .msel.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-light)}
+  .msel.er{border-color:var(--err);color:var(--err);background:var(--err-light)}
+
+  /* SPEAKING CARD */
+  .spk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+  .spk-card{background:var(--tag);border:1px solid var(--border);border-radius:10px;padding:16px;font-size:13.5px;line-height:1.6}
+  .spk-num{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.06em}
+
+  /* DRAG */
+  .dbank{display:flex;flex-wrap:wrap;gap:8px;background:var(--tag);border-radius:8px;padding:14px;margin-bottom:16px;min-height:52px}
+  .darea{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dcol{border:1.5px dashed var(--border);border-radius:10px;padding:16px;min-height:120px;transition:all .15s}
+  .dcol.over{border-color:var(--accent);background:var(--accent-light)}
+  .dcol-t{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;text-align:center}
+  .wchip{display:inline-flex;background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:6px 12px;margin:3px;font-size:13px;cursor:grab;transition:all .15s;user-select:none}
+  .wchip:hover{border-color:var(--accent)}
+  .wchip.dragging{opacity:.4}
+  .wchip.cok{border-color:var(--ok);background:var(--ok-light);color:var(--ok)}
+  .wchip.cer{border-color:var(--err);background:var(--err-light);color:var(--err)}
+
+  /* CHECK ROW */
+  .cr{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+  .btnck{background:var(--text);color:#fff;border:none;padding:10px 22px;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer}
+  .btnck:hover{background:#374151}
+  .sbadge{font-size:13px;color:var(--muted);display:none}
+  .sbadge.show{display:inline}
+  .sbadge strong{color:var(--text)}
+
+  /* NAV */
+  .nav-row{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+  .btnn{background:var(--surface);border:1.5px solid var(--border);color:var(--text);padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+  .btnn:hover{border-color:var(--accent);color:var(--accent)}
+  .btnn.fwd{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btnn.fwd:hover{background:#1e40af}
+
+  /* SUBMIT */
+  .subsec{background:var(--text);border-radius:12px;padding:32px;text-align:center;color:#fff;margin-top:8px}
+  .subsec h3{font-family:'DM Serif Display',serif;font-size:1.2rem;font-weight:400;margin-bottom:8px}
+  .subsec p{font-size:13px;color:#9ca3af;margin-bottom:20px}
+  .btnsub{background:#fff;color:var(--text);border:none;padding:12px 32px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+  .btnsub:hover{background:#f3f4f6}
+  .submsg{font-size:13px;margin-top:14px;min-height:20px;color:#86efac}
+
+  /* MATCH 5A grid */
+  .m5grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start;margin-top:8px}
+  .m5col{display:flex;flex-direction:column;gap:8px}
+  .m5item{background:var(--tag);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+  .m5num{font-weight:700;color:var(--accent);margin-right:6px}
+  .m5lbl{font-weight:700;color:var(--muted);margin-right:6px}
+  .m5mid{display:flex;flex-direction:column;gap:8px;padding-top:4px}
+  .m5sel{border:1.5px solid var(--border);border-radius:6px;padding:5px 8px;font-family:'DM Sans',sans-serif;font-size:13px;background:#fff;outline:none;cursor:pointer;width:100%}
+  .m5sel:focus{border-color:var(--accent)}
+  .m5sel.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-light)}
+  .m5sel.er{border-color:var(--err);color:var(--err);background:var(--err-light)}
+
+  @media(max-width:600px){
+    .spk-grid{grid-template-columns:1fr}
+    .darea{grid-template-columns:1fr}
+    .m5grid{grid-template-columns:1fr}
+    .m5mid{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ph">
+  <div class="inner">
+    <div class="ctag">Business Partner B2 · Unit 1</div>
+    <h1>Lesson 1.1 — Workplace Culture</h1>
+    <div class="psub">Homework · Video · Vocabulary · Pronunciation</div>
+    <div class="tab-bar" id="tab-bar">
+      <button class="tb active" id="tab-video" onclick="switchTab('video')">Video <span class="tc">✓</span></button>
+      <button class="tb" id="tab-vocabulary" onclick="switchTab('vocabulary')">Vocabulary <span class="tc">✓</span></button>
+      <button class="tb" id="tab-pronunciation" onclick="switchTab('pronunciation')">Pronunciation <span class="tc">✓</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="ls">
+  <div style="max-width:820px;margin:48px auto;padding:0 24px">
+    <div class="lc">
+      <h2>Enter your Telegram username</h2>
+      <p>Your answers will be saved automatically and sent to your teacher.</p>
+      <input type="text" id="si" placeholder="e.g. @telegram_nickname" autocomplete="off">
+      <button class="btnp" onclick="startLesson()">Start →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="mc">
+  <div class="cw">
+
+    <div class="sbar">
+      <div class="dot"></div>
+      Logged in as <strong id="slbl"></strong>&nbsp;·&nbsp;Lesson 1.1
+    </div>
+
+    <div class="pgbar">
+      <div class="pgs active" id="pg0"></div>
+      <div class="pgs" id="pg1"></div>
+      <div class="pgs" id="pg2"></div>
+    </div>
+
+    <!-- ══════════════════════════════════ -->
+    <!--  TAB 1 · VIDEO                    -->
+    <!-- ══════════════════════════════════ -->
+    <div class="tab-panel active" id="panel-video">
+
+      <!-- Ex A: choose correct option -->
+      <div class="sec">
+        <div class="slbl">Video · Exercise A</div>
+        <div class="stit">Gravity Payments — choose the correct option</div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;color:#fff;border-radius:6px;padding:6px 14px;font-size:12px;font-weight:600;letter-spacing:.06em;margin-bottom:16px"><span style="color:#ef4444;font-size:15px">▶</span> Watch the video</div>
+        <div class="sins">Choose the correct word in italics to complete each sentence.</div>
+
+        <div class="ei"><div class="en">1</div><div class="et">Its clients are retailers who <span class="cg"><button class="cb" data-q="va1" data-correct="false" onclick="sel(this)">accept</button><button class="cb" data-q="va1" data-correct="true" onclick="sel(this)">charge</button></span> credit card payments for purchases.</div></div>
+        <div class="ei"><div class="en">2</div><div class="et">Gravity Payments has <span class="cg"><button class="cb" data-q="va2" data-correct="false" onclick="sel(this)">advanced</button><button class="cb" data-q="va2" data-correct="true" onclick="sel(this)">grown</button></span> quickly from a small start-up to a profitable mid-size operation.</div></div>
+        <div class="ei"><div class="en">3</div><div class="et">He <span class="cg"><button class="cb" data-q="va3" data-correct="true" onclick="sel(this)">cut</button><button class="cb" data-q="va3" data-correct="false" onclick="sel(this)">downsized</button></span> his own salary from $1,000,000 a year to $70,000.</div></div>
+        <div class="ei"><div class="en">4</div><div class="et">Korinne Ward used to have a long <span class="cg"><button class="cb" data-q="va4" data-correct="true" onclick="sel(this)">commute</button><button class="cb" data-q="va4" data-correct="false" onclick="sel(this)">travel</button></span>. Now she can afford to live close enough to walk to work.</div></div>
+        <div class="ei"><div class="en">5</div><div class="et">Dan Price was praised and the company received a <span class="cg"><button class="cb" data-q="va5" data-correct="false" onclick="sel(this)">flow</button><button class="cb" data-q="va5" data-correct="true" onclick="sel(this)">flood</button></span> of job applications and new client enquiries.</div></div>
+        <div class="ei"><div class="en">6</div><div class="et"><span class="cg"><button class="cb" data-q="va6" data-correct="true" onclick="sel(this)">Over</button><button class="cb" data-q="va6" data-correct="false" onclick="sel(this)">On</button></span> time, however, Gravity reported a 75% increase in revenue.</div></div>
+        <div class="ei"><div class="en">7</div><div class="et">It also has <span class="cg"><button class="cb" data-q="va7" data-correct="true" onclick="sel(this)">generated</button><button class="cb" data-q="va7" data-correct="false" onclick="sel(this)">made</button></span> a lot of publicity.</div></div>
+        <div class="ei"><div class="en">8</div><div class="et">Staff feel better about being part of the company and work <span class="cg"><button class="cb" data-q="va8" data-correct="true" onclick="sel(this)">harder</button><button class="cb" data-q="va8" data-correct="false" onclick="sel(this)">extremely</button></span> with their customers.</div></div>
+        <div class="ei"><div class="en">9</div><div class="et">They bought Dan a Tesla car <span class="cg"><button class="cb" data-q="va9" data-correct="false" onclick="sel(this)">valued</button><button class="cb" data-q="va9" data-correct="true" onclick="sel(this)">worth</button></span> $90,000.</div></div>
+        <div class="ei"><div class="en">10</div><div class="et">Only time will tell whether other companies will take the same <span class="cg"><button class="cb" data-q="va10" data-correct="true" onclick="sel(this)">approach</button><button class="cb" data-q="va10" data-correct="false" onclick="sel(this)">method</button></span>.</div></div>
+
+        <div class="cr">
+          <button class="btnck" onclick="checkCG('panel-video',['va1','va2','va3','va4','va5','va6','va7','va8','va9','va10'],'sc-va')">Check answers</button>
+          <span class="sbadge" id="sc-va"></span>
+        </div>
+      </div>
+
+      <!-- Ex 3: Watch again & answer -->
+      <div class="sec">
+        <div class="slbl">Video · Exercise 3</div>
+        <div class="stit">Watch the video again and answer the questions</div>
+        <div class="sins">Write your answers in the boxes below. There are no wrong answers — your teacher will review them.</div>
+
+        <div class="ei"><div class="en">1</div><div class="et">What exactly was the change that Gravity Payments made in their pay to employees?<textarea class="ota" data-q="vq1" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">2</div><div class="et">How did this change help Korinne?<textarea class="ota" data-q="vq2" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">3</div><div class="et">What was Alyssa able to do?<textarea class="ota" data-q="vq3" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">4</div><div class="et">What did some senior staff do in response to the change and why?<textarea class="ota" data-q="vq4" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">5</div><div class="et">How did this change directly affect the employees and the quality of their work?<textarea class="ota" data-q="vq5" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">6</div><div class="et">What positive effect did the publicity about the increase in salaries have on the company?<textarea class="ota" data-q="vq6" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">7</div><div class="et">What did one of their customers say about the change?<textarea class="ota" data-q="vq7" placeholder="Your answer…"></textarea></div></div>
+        <div class="ei"><div class="en">8</div><div class="et">What did staff do to thank their boss?<textarea class="ota" data-q="vq8" placeholder="Your answer…"></textarea></div></div>
+      </div>
+
+      <!-- Ex 4: Discussion -->
+      <div class="sec">
+        <div class="slbl">Video · Exercise 4</div>
+        <div class="stit">Discussion questions</div>
+        <div class="sins">Write a few sentences for each question. You'll discuss these with your teacher in class.</div>
+
+        <div class="spk-grid">
+          <div class="spk-card">
+            <div class="spk-num">Q1</div>
+            What are some of the effects that corporate culture can have on the lives of employees?
+            <textarea class="ota" data-q="dq1" placeholder="Your thoughts…"></textarea>
+          </div>
+          <div class="spk-card">
+            <div class="spk-num">Q2</div>
+            How important is a high salary to you? Is it more important than a good working atmosphere?
+            <textarea class="ota" data-q="dq2" placeholder="Your thoughts…"></textarea>
+          </div>
+          <div class="spk-card">
+            <div class="spk-num">Q3</div>
+            What do you think motivates employees? What motivates you personally to work or study hard?
+            <textarea class="ota" data-q="dq3" placeholder="Your thoughts…"></textarea>
+          </div>
+          <div class="spk-card">
+            <div class="spk-num">Q4</div>
+            Do you think other companies should use Gravity Payments as a role model? Why / Why not?
+            <textarea class="ota" data-q="dq4" placeholder="Your thoughts…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btnn fwd" onclick="switchTab('vocabulary')">Vocabulary →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ -->
+    <!--  TAB 2 · VOCABULARY               -->
+    <!-- ══════════════════════════════════ -->
+    <div class="tab-panel" id="panel-vocabulary">
+
+      <!-- Ex 5A: Match sentences -->
+      <div class="sec">
+        <div class="slbl">Vocabulary · Exercise 5A</div>
+        <div class="stit">Match sentences from the video</div>
+        <div class="sins">Match 1–4 with a–d to make complete sentences.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Sentence beginnings</div>
+            <div class="m5item" style="margin-bottom:8px"><span class="m5num">1</span>We talk about the 'culture' of a company — this might mean its dress code or</div>
+            <div class="m5item" style="margin-bottom:8px"><span class="m5num">2</span>Dan Price announced the company's minimum salary would</div>
+            <div class="m5item" style="margin-bottom:8px"><span class="m5num">3</span>We are going to have</div>
+            <div class="m5item"><span class="m5num">4</span>They felt their skills and experience were not</div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Sentence endings — match each number</div>
+            <div class="mrow"><div class="mnum">1 →</div><select class="msel" data-q="m5a1" data-ans="c"><option value="">—</option><option value="a">a · go up to $70,000 a year.</option><option value="b">b · recognised in the new more equal pay structure.</option><option value="c">c · the way in which staff communicate with their managers.</option><option value="d">d · a minimum $70,000 pay rate for everyone that works here.</option></select></div>
+            <div class="mrow"><div class="mnum">2 →</div><select class="msel" data-q="m5a2" data-ans="a"><option value="">—</option><option value="a">a · go up to $70,000 a year.</option><option value="b">b · recognised in the new more equal pay structure.</option><option value="c">c · the way in which staff communicate with their managers.</option><option value="d">d · a minimum $70,000 pay rate for everyone that works here.</option></select></div>
+            <div class="mrow"><div class="mnum">3 →</div><select class="msel" data-q="m5a3" data-ans="d"><option value="">—</option><option value="a">a · go up to $70,000 a year.</option><option value="b">b · recognised in the new more equal pay structure.</option><option value="c">c · the way in which staff communicate with their managers.</option><option value="d">d · a minimum $70,000 pay rate for everyone that works here.</option></select></div>
+            <div class="mrow"><div class="mnum">4 →</div><select class="msel" data-q="m5a4" data-ans="b"><option value="">—</option><option value="a">a · go up to $70,000 a year.</option><option value="b">b · recognised in the new more equal pay structure.</option><option value="c">c · the way in which staff communicate with their managers.</option><option value="d">d · a minimum $70,000 pay rate for everyone that works here.</option></select></div>
+          </div>
+        </div>
+
+        <div class="cr">
+          <button class="btnck" onclick="checkMsel(['m5a1','m5a2','m5a3','m5a4'],'sc-5a')">Check answers</button>
+          <span class="sbadge" id="sc-5a"></span>
+        </div>
+      </div>
+
+      <!-- Ex 5B: Find collocations -->
+      <div class="sec">
+        <div class="slbl">Vocabulary · Exercise 5B</div>
+        <div class="stit">Find the collocations</div>
+        <div class="sins">Look at the sentences from Exercise 5A. Find the collocation in each sentence which refers to corporate culture. Write it and its meaning.</div>
+
+        <div style="background:var(--tag);border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--muted)">
+          <strong style="color:var(--text)">collocation</strong> — words which are often used together
+        </div>
+
+        <div class="ei"><div class="en">1</div><div class="et">
+          <div style="font-size:13.5px;margin-bottom:8px;color:var(--muted)">We talk about the 'culture' of a company — this might mean its <em>dress code</em> or the way in which staff communicate with their managers.</div>
+          Collocation: <input type="text" class="v5b" data-ans="dress code" style="width:160px"> &nbsp; Meaning: <input type="text" class="v5bm" data-ans="the type of clothes people are expected to wear" style="width:280px">
+        </div></div>
+        <div class="ei"><div class="en">2</div><div class="et">
+          <div style="font-size:13.5px;margin-bottom:8px;color:var(--muted)">Dan Price announced the company's <em>minimum salary</em> would go up to $70,000 a year.</div>
+          Collocation: <input type="text" class="v5b" data-ans="minimum salary" style="width:160px"> &nbsp; Meaning: <input type="text" class="v5bm" data-ans="the lowest amount of money paid to employees" style="width:280px">
+        </div></div>
+        <div class="ei"><div class="en">3</div><div class="et">
+          <div style="font-size:13.5px;margin-bottom:8px;color:var(--muted)">We are going to have a minimum $70,000 <em>pay rate</em> for everyone that works here.</div>
+          Collocation: <input type="text" class="v5b" data-ans="pay rate" style="width:160px"> &nbsp; Meaning: <input type="text" class="v5bm" data-ans="the amount of money paid per hour, day or week" style="width:280px">
+        </div></div>
+        <div class="ei"><div class="en">4</div><div class="et">
+          <div style="font-size:13.5px;margin-bottom:8px;color:var(--muted)">They felt their skills and experience were not recognised in the new more equal <em>pay structure</em>.</div>
+          Collocation: <input type="text" class="v5b" data-ans="pay structure" style="width:160px"> &nbsp; Meaning: <input type="text" class="v5bm" data-ans="the system that determines how much employees are paid" style="width:280px">
+        </div></div>
+
+        <div class="cr">
+          <button class="btnck" onclick="checkV5b()">Check collocations</button>
+          <span class="sbadge" id="sc-5b"></span>
+        </div>
+      </div>
+
+      <!-- Vocab Ex.1 -->
+      <div class="sec">
+        <div class="slbl">Vocabulary · Exercise 1</div>
+        <div class="stit">Elements of corporate culture</div>
+        <div class="sins">Complete the sentences using the words in the box.</div>
+        <div class="wbox">
+          <span>atmosphere</span><span>flexibility</span><span>hierarchy</span><span>image</span><span>open-plan</span><span>organisational</span><span>strategy</span><span>structure</span><span>values</span>
+        </div>
+        <div class="ei"><div class="en">1</div><div class="et">Company <input type="text" class="v1" data-ans="structure"> refers to the way a business is organised.</div></div>
+        <div class="ei"><div class="en">2</div><div class="et">Company <input type="text" class="v1" data-ans="strategy"> is planning a series of actions in order to achieve something.</div></div>
+        <div class="ei"><div class="en">3</div><div class="et">An <input type="text" class="v1" data-ans="open-plan"> office is one which does not have walls dividing it into separate rooms.</div></div>
+        <div class="ei"><div class="en">4</div><div class="et">A good <input type="text" class="v1" data-ans="atmosphere"> in a company means a positive feeling that a place gives employees.</div></div>
+        <div class="ei"><div class="en">5</div><div class="et">The <input type="text" class="v1" data-ans="image"> of a company refers to the general opinion that people have of an organisation or product.</div></div>
+        <div class="ei"><div class="en">6</div><div class="et">Having <input type="text" class="v1" data-ans="flexibility"> means being able to change or adapt to a situation.</div></div>
+        <div class="ei"><div class="en">7</div><div class="et">Company <input type="text" class="v1" data-ans="hierarchy"> means staff are organised on various levels, depending on responsibility.</div></div>
+        <div class="ei"><div class="en">8</div><div class="et">Company <input type="text" class="v1" data-ans="values"> are the principles and practices that a business feels are important.</div></div>
+        <div class="ei"><div class="en">9</div><div class="et"><input type="text" class="v1" data-ans="organisational"> behaviour looks at how people work together and how ways of working can affect the whole organisation.</div></div>
+        <div class="cr">
+          <button class="btnck" onclick="checkTI('.v1','sc-v1')">Check answers</button>
+          <span class="sbadge" id="sc-v1"></span>
+        </div>
+      </div>
+
+      <!-- Vocab Ex.2 Dialogue -->
+      <div class="sec">
+        <div class="slbl">Vocabulary · Exercise 2</div>
+        <div class="stit">HR conversation — choose the correct option</div>
+        <div class="sins">Read the conversation between an HR manager and a new intern. Choose the correct option.</div>
+        <div class="dlg">
+          <p><span class="shr shr-hr">HR:</span> Do you have any questions for me, Rebecca?</p>
+          <p><span class="shr shr-i">I:</span> Yes, I'd like to know what the working environment is like.</p>
+          <p><span class="shr shr-hr">HR:</span> You'll find there's a good <span class="cg"><button class="cb" data-q="vd1" data-correct="false" onclick="sel(this)">flexibility</button><button class="cb" data-q="vd1" data-correct="false" onclick="sel(this)">company structure</button><button class="cb" data-q="vd1" data-correct="true" onclick="sel(this)">atmosphere</button></span> because our staff are friendly and positive. And the <span class="cg"><button class="cb" data-q="vd2" data-correct="false" onclick="sel(this)">pay rate</button><button class="cb" data-q="vd2" data-correct="true" onclick="sel(this)">dress code</button><button class="cb" data-q="vd2" data-correct="false" onclick="sel(this)">company image</button></span> is quite relaxed.</p>
+          <p><span class="shr shr-i">I:</span> And what are the working hours?</p>
+          <p><span class="shr shr-hr">HR:</span> 9 to 5, although we expect employees to have some <span class="cg"><button class="cb" data-q="vd3" data-correct="true" onclick="sel(this)">flexibility</button><button class="cb" data-q="vd3" data-correct="false" onclick="sel(this)">company values</button><button class="cb" data-q="vd3" data-correct="false" onclick="sel(this)">minimum salaries</button></span> and adapt when plans change.</p>
+          <p><span class="shr shr-i">I:</span> And does everyone work in an <span class="cg"><button class="cb" data-q="vd4" data-correct="false" onclick="sel(this)">scaled</button><button class="cb" data-q="vd4" data-correct="false" onclick="sel(this)">incredible</button><button class="cb" data-q="vd4" data-correct="true" onclick="sel(this)">open-plan</button></span> area?</p>
+          <p><span class="shr shr-hr">HR:</span> Yes. None of the managers has their own office anymore.</p>
+          <p><span class="shr shr-i">I:</span> So what would my monthly pay be?</p>
+          <p><span class="shr shr-hr">HR:</span> You would be earning the standard <span class="cg"><button class="cb" data-q="vd5" data-correct="false" onclick="sel(this)">pay structure</button><button class="cb" data-q="vd5" data-correct="true" onclick="sel(this)">minimum salary</button><button class="cb" data-q="vd5" data-correct="false" onclick="sel(this)">open-plan</button></span> for interns — about €800 a month.</p>
+          <p><span class="shr shr-i">I:</span> €800? I was hoping for something a little higher.</p>
+          <p><span class="shr shr-hr">HR:</span> We could discuss a slightly higher <span class="cg"><button class="cb" data-q="vd6" data-correct="true" onclick="sel(this)">pay rate</button><button class="cb" data-q="vd6" data-correct="false" onclick="sel(this)">company structure</button><button class="cb" data-q="vd6" data-correct="false" onclick="sel(this)">pay structure</button></span> after the six-month trial period.</p>
+        </div>
+        <div class="cr">
+          <button class="btnck" onclick="checkCG('panel-vocabulary',['vd1','vd2','vd3','vd4','vd5','vd6'],'sc-vd')">Check answers</button>
+          <span class="sbadge" id="sc-vd"></span>
+        </div>
+      </div>
+
+      <!-- Vocab Workbook B -->
+      <div class="sec">
+        <div class="slbl">Vocabulary · Workbook B</div>
+        <div class="stit">Workplace collocations</div>
+        <div class="sins">Choose a word from each box to complete the sentences.</div>
+        <div class="wbox">
+          <span>company</span><span>dress</span><span>good</span><span>minimum</span><span>open-plan</span><span>organisational</span><span>pay</span>
+          &nbsp;+&nbsp;
+          <span>atmosphere</span><span>behaviour</span><span>code</span><span>hierarchy</span><span>office</span><span>salary</span><span>rate</span>
+        </div>
+        <div class="ei"><div class="en">1</div><div class="et">When companies have a(n) <input type="text" class="v3" data-ans="minimum salary">, all employees earn above a certain amount.</div></div>
+        <div class="ei"><div class="en">2</div><div class="et">Companies with a fixed <input type="text" class="v3" data-ans="company hierarchy"> determine clearly who is at which level in the organisation.</div></div>
+        <div class="ei"><div class="en">3</div><div class="et">Those who work in a(n) <input type="text" class="v3" data-ans="open-plan office"> need to share the space with their colleagues.</div></div>
+        <div class="ei"><div class="en">4</div><div class="et">Companies with a strict <input type="text" class="v3" data-ans="dress code"> usually expect their employees to wear more formal clothing.</div></div>
+        <div class="ei"><div class="en">5</div><div class="et">The study of how people interact in an office is called <input type="text" class="v3" data-ans="organisational behaviour">.</div></div>
+        <div class="ei"><div class="en">6</div><div class="et">The amount people are paid per hour, day or week is the <input type="text" class="v3" data-ans="pay rate">.</div></div>
+        <div class="ei"><div class="en">7</div><div class="et">If a company is a pleasant place to work, we can say it has a(n) <input type="text" class="v3" data-ans="good atmosphere">.</div></div>
+        <div class="cr">
+          <button class="btnck" onclick="checkTI('.v3','sc-v3')">Check answers</button>
+          <span class="sbadge" id="sc-v3"></span>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btnn" onclick="switchTab('video')">← Video</button>
+        <button class="btnn fwd" onclick="switchTab('pronunciation')">Pronunciation →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════ -->
+    <!--  TAB 3 · PRONUNCIATION            -->
+    <!-- ══════════════════════════════════ -->
+    <div class="tab-panel" id="panel-pronunciation">
+
+      <!-- Rule -->
+      <div class="sec">
+        <div class="slbl">Pronunciation Bank · 1.1</div>
+        <div class="stit">Stress in compound nouns</div>
+        <div class="gbox">
+          <strong>In compound nouns, the main stress may fall on either word:</strong>
+          <div class="gex"><b>credit</b> card &nbsp;&nbsp;&nbsp; company <b>structure</b></div>
+          <br>
+          <strong>Some compound nouns consist of more than two words. The main stress may fall on any word:</strong>
+          <div class="gex"><b>credit</b> card payment &nbsp;&nbsp;&nbsp; company <b>day</b> care</div>
+        </div>
+      </div>
+
+      <!-- Pron Ex.1: Matching -->
+      <div class="sec">
+        <div class="slbl">Pronunciation · Exercise 1</div>
+        <div class="stit">Make compound nouns</div>
+        <div class="sins">Match 1–5 with a–e to make compound nouns. Then choose which word carries the main stress.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Match the pairs</div>
+            <div class="mrow"><div class="mnum">1</div><div class="mword">role</div>
+              <select class="msel" data-q="pm1" data-ans="c"><option value="">—</option><option value="a">a · transaction</option><option value="b">b · office</option><option value="c">c · model</option><option value="d">d · hierarchy</option><option value="e">e · rate</option></select>
+            </div>
+            <div class="mrow"><div class="mnum">2</div><div class="mword">company</div>
+              <select class="msel" data-q="pm2" data-ans="d"><option value="">—</option><option value="a">a · transaction</option><option value="b">b · office</option><option value="c">c · model</option><option value="d">d · hierarchy</option><option value="e">e · rate</option></select>
+            </div>
+            <div class="mrow"><div class="mnum">3</div><div class="mword">pay</div>
+              <select class="msel" data-q="pm3" data-ans="e"><option value="">—</option><option value="a">a · transaction</option><option value="b">b · office</option><option value="c">c · model</option><option value="d">d · hierarchy</option><option value="e">e · rate</option></select>
+            </div>
+            <div class="mrow"><div class="mnum">4</div><div class="mword">open-plan</div>
+              <select class="msel" data-q="pm4" data-ans="b"><option value="">—</option><option value="a">a · transaction</option><option value="b">b · office</option><option value="c">c · model</option><option value="d">d · hierarchy</option><option value="e">e · rate</option></select>
+            </div>
+            <div class="mrow"><div class="mnum">5</div><div class="mword">credit card</div>
+              <select class="msel" data-q="pm5" data-ans="a"><option value="">—</option><option value="a">a · transaction</option><option value="b">b · office</option><option value="c">c · model</option><option value="d">d · hierarchy</option><option value="e">e · rate</option></select>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Which word is stressed?</div>
+            <div class="mrow"><div class="mword" style="font-size:13px;color:var(--muted)">role model</div>
+              <select class="msel" data-q="ps1" data-ans="first"><option value="">—</option><option value="first">ROLE model</option><option value="second">role MODEL</option></select>
+            </div>
+            <div class="mrow"><div class="mword" style="font-size:13px;color:var(--muted)">company hierarchy</div>
+              <select class="msel" data-q="ps2" data-ans="first"><option value="">—</option><option value="first">COMPANY hierarchy</option><option value="second">company HIERARCHY</option></select>
+            </div>
+            <div class="mrow"><div class="mword" style="font-size:13px;color:var(--muted)">pay rate</div>
+              <select class="msel" data-q="ps3" data-ans="first"><option value="">—</option><option value="first">PAY rate</option><option value="second">pay RATE</option></select>
+            </div>
+            <div class="mrow"><div class="mword" style="font-size:13px;color:var(--muted)">open-plan office</div>
+              <select class="msel" data-q="ps4" data-ans="first"><option value="">—</option><option value="first">OPEN-PLAN office</option><option value="second">open-plan OFFICE</option></select>
+            </div>
+            <div class="mrow"><div class="mword" style="font-size:13px;color:var(--muted)">credit card transaction</div>
+              <select class="msel" data-q="ps5" data-ans="first"><option value="">—</option><option value="first">CREDIT card transaction</option><option value="second">credit CARD transaction</option><option value="third">credit card TRANSACTION</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="cr">
+          <button class="btnck" onclick="checkMsel(['pm1','pm2','pm3','pm4','pm5','ps1','ps2','ps3','ps4','ps5'],'sc-pm')">Check answers</button>
+          <span class="sbadge" id="sc-pm"></span>
+        </div>
+      </div>
+
+      <!-- Pron Ex.2: Drag & Drop (Workbook) -->
+      <div class="sec">
+        <div class="slbl">Pronunciation · Workbook 1</div>
+        <div class="stit">Sort by stress pattern</div>
+        <div class="sins">Drag each compound noun into the correct column. On mobile — tap to cycle through positions.</div>
+
+        <div class="dbank" id="dbank">
+          <div class="wchip" draggable="true" data-word="car loan" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">car loan</div>
+          <div class="wchip" draggable="true" data-word="card payment" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">card payment</div>
+          <div class="wchip" draggable="true" data-word="company practices" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">company practices</div>
+          <div class="wchip" draggable="true" data-word="credit card debt" data-correct="second" ondragstart="ds(event)" onclick="mm(this)">credit card debt</div>
+          <div class="wchip" draggable="true" data-word="customer support representative" data-correct="second" ondragstart="ds(event)" onclick="mm(this)">customer support representative</div>
+          <div class="wchip" draggable="true" data-word="dress code" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">dress code</div>
+          <div class="wchip" draggable="true" data-word="fund transfers" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">fund transfers</div>
+          <div class="wchip" draggable="true" data-word="job application" data-correct="second" ondragstart="ds(event)" onclick="mm(this)">job application</div>
+          <div class="wchip" draggable="true" data-word="minimum salary" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">minimum salary</div>
+          <div class="wchip" draggable="true" data-word="pay structure" data-correct="first" ondragstart="ds(event)" onclick="mm(this)">pay structure</div>
+          <div class="wchip" draggable="true" data-word="working atmosphere" data-correct="second" ondragstart="ds(event)" onclick="mm(this)">working atmosphere</div>
+        </div>
+        <div class="darea">
+          <div class="dcol" id="col-first" ondrop="dp(event)" ondragover="dov(event)" ondragleave="dl(event)">
+            <div class="dcol-t">Stress on 1st word</div>
+          </div>
+          <div class="dcol" id="col-second" ondrop="dp(event)" ondragover="dov(event)" ondragleave="dl(event)">
+            <div class="dcol-t">Stress on 2nd word</div>
+          </div>
+        </div>
+        <div class="cr">
+          <button class="btnck" onclick="checkDrag()">Check answers</button>
+          <span class="sbadge" id="sc-drag"></span>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="subsec">
+        <h3>All done? Submit your homework</h3>
+        <p>Your answers will be saved to your teacher's database.</p>
+        <button class="btnsub" onclick="submitAll()">Submit homework →</button>
+        <div class="submsg" id="submsg"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btnn" onclick="switchTab('vocabulary')">← Vocabulary</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://ihfmroksigkimufjxope.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_TD7WKtwpAk6ZxaY1uSHXgA_gJ9UkFXt';
+const LESSON = 'BP_B2_Lesson_1.1';
+const TABS = ['video','vocabulary','pronunciation'];
+const tabDone = {};
+let studentName = '';
+
+function startLesson() {
+  const n = document.getElementById('si').value.trim();
+  if (!n) { alert('Please enter your Telegram username.'); return; }
+  studentName = n;
+  document.getElementById('slbl').textContent = n;
+  document.getElementById('ls').style.display = 'none';
+  document.getElementById('mc').style.display = 'block';
+  document.getElementById('tab-bar').style.display = 'flex';
+}
+
+function switchTab(name) {
+  TABS.forEach(t => {
+    document.getElementById('panel-'+t).classList.remove('active');
+    document.getElementById('tab-'+t).classList.remove('active');
+  });
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  TABS.forEach((t,i) => {
+    const s = document.getElementById('pg'+i);
+    s.className = 'pgs';
+    if (t===name) s.classList.add('active');
+    else if (tabDone[t]) s.classList.add('done');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function markDone(tab) {
+  tabDone[tab]=true;
+  document.getElementById('tab-'+tab).classList.add('done');
+}
+
+// Select choice button
+function sel(btn) {
+  btn.closest('.cg').querySelectorAll('.cb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+// Check choice groups in a panel
+function checkCG(panelId, qs, scoreId) {
+  let c=0;
+  qs.forEach(q => {
+    const btns = document.querySelectorAll('#'+panelId+' .cb[data-q="'+q+'"]');
+    btns.forEach(b => {
+      b.classList.remove('ok','er');
+      if (b.classList.contains('sel')) {
+        const ok = b.dataset.correct==='true';
+        b.classList.add(ok?'ok':'er');
+        if(ok) c++;
+      }
+    });
+  });
+  showScore(scoreId,c,qs.length);
+}
+
+// Check text inputs
+function checkTI(sel, scoreId) {
+  let c=0, total=0;
+  document.querySelectorAll(sel).forEach(inp => {
+    total++;
+    inp.classList.remove('ok','er');
+    const ok = inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase();
+    if(inp.value.trim()) { inp.classList.add(ok?'ok':'er'); if(ok) c++; }
+  });
+  showScore(scoreId,c,total);
+}
+
+// Check match selects
+function checkMsel(qs, scoreId) {
+  let c=0;
+  qs.forEach(q => {
+    const sel = document.querySelector('.msel[data-q="'+q+'"]');
+    if(!sel) return;
+    sel.classList.remove('ok','er');
+    if(sel.value) {
+      const ok = sel.value===sel.dataset.ans;
+      sel.classList.add(ok?'ok':'er');
+      if(ok) c++;
+    }
+  });
+  showScore(scoreId,c,qs.length);
+}
+
+// Check 5B collocations (partial match ok)
+function checkV5b() {
+  let c=0;
+  document.querySelectorAll('.v5b').forEach(inp => {
+    inp.classList.remove('ok','er');
+    const ok = inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase();
+    if(inp.value.trim()) { inp.classList.add(ok?'ok':'er'); if(ok) c++; }
+  });
+  showScore('sc-5b',c,4);
+}
+
+function showScore(id,c,total) {
+  const el=document.getElementById(id);
+  el.innerHTML='Score: <strong>'+c+'/'+total+'</strong>';
+  el.classList.add('show');
+}
+
+// DRAG
+let dchip=null;
+function ds(e){ dchip=e.target; e.target.classList.add('dragging'); e.dataTransfer.setData('text/plain',''); }
+function dov(e){ e.preventDefault(); e.currentTarget.classList.add('over'); }
+function dl(e){ e.currentTarget.classList.remove('over'); }
+function dp(e){ e.preventDefault(); e.currentTarget.classList.remove('over'); if(dchip){ dchip.classList.remove('dragging'); e.currentTarget.appendChild(dchip); dchip=null; } }
+function mm(chip){
+  const bank=document.getElementById('dbank');
+  const c1=document.getElementById('col-first');
+  const c2=document.getElementById('col-second');
+  const p=chip.parentElement;
+  if(p===bank) c1.appendChild(chip);
+  else if(p===c1) c2.appendChild(chip);
+  else bank.appendChild(chip);
+}
+function checkDrag(){
+  const fc=['car loan','card payment','company practices','dress code','fund transfers','minimum salary','pay structure'];
+  const sc=['credit card debt','customer support representative','job application','working atmosphere'];
+  let c=0;
+  document.querySelectorAll('#col-first .wchip').forEach(chip=>{
+    chip.classList.remove('cok','cer');
+    const ok=fc.includes(chip.dataset.word);
+    chip.classList.add(ok?'cok':'cer'); if(ok) c++;
+  });
+  document.querySelectorAll('#col-second .wchip').forEach(chip=>{
+    chip.classList.remove('cok','cer');
+    const ok=sc.includes(chip.dataset.word);
+    chip.classList.add(ok?'cok':'cer'); if(ok) c++;
+  });
+  showScore('sc-drag',c,11);
+  if(c===11) markDone('pronunciation');
+}
+
+// SUBMIT
+async function submitAll(){
+  if(!studentName){ alert('Please log in first.'); return; }
+  const msg=document.getElementById('submsg');
+  msg.textContent='Saving…';
+  const rows=[];
+  const push=(ex,q,ans,ok)=>rows.push({student_name:studentName,lesson:LESSON,exercise:ex,question:q,answer:ans,is_correct:ok});
+
+  // Video A choices
+  ['va1','va2','va3','va4','va5','va6','va7','va8','va9','va10'].forEach(q=>{
+    const s=document.querySelector('#panel-video .cb[data-q="'+q+'"].sel');
+    push('Video_A',q,s?s.textContent.trim():'',s?s.dataset.correct==='true':false);
+  });
+  // Video Q3 open
+  document.querySelectorAll('.ota[data-q^="vq"]').forEach(ta=>push('Video_Q3',ta.dataset.q,ta.value.trim(),true));
+  // Discussion
+  document.querySelectorAll('.ota[data-q^="dq"]').forEach(ta=>push('Video_Discussion',ta.dataset.q,ta.value.trim(),true));
+  // 5A matching
+  ['m5a1','m5a2','m5a3','m5a4'].forEach(q=>{ const s=document.querySelector('.msel[data-q="'+q+'"]'); push('Vocab_5A',q,s?s.value:'',s?s.value===s.dataset.ans:false); });
+  // 5B collocations
+  document.querySelectorAll('.v5b').forEach((inp,i)=>push('Vocab_5B','collocation_'+(i+1),inp.value.trim(),inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase()));
+  // Vocab 1
+  document.querySelectorAll('.v1').forEach((inp,i)=>push('Vocabulary_1','Q'+(i+1),inp.value.trim(),inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase()));
+  // Dialogue
+  ['vd1','vd2','vd3','vd4','vd5','vd6'].forEach(q=>{ const s=document.querySelector('#panel-vocabulary .cb[data-q="'+q+'"].sel'); push('Vocabulary_2',q,s?s.textContent.trim():'',s?s.dataset.correct==='true':false); });
+  // Vocab 3
+  document.querySelectorAll('.v3').forEach((inp,i)=>push('Vocabulary_3','Q'+(i+1),inp.value.trim(),inp.value.trim().toLowerCase()===inp.dataset.ans.toLowerCase()));
+  // Pron matching
+  ['pm1','pm2','pm3','pm4','pm5','ps1','ps2','ps3','ps4','ps5'].forEach(q=>{ const s=document.querySelector('.msel[data-q="'+q+'"]'); push('Pronunciation_Match',q,s?s.value:'',s?s.value===s.dataset.ans:false); });
+  // Drag
+  ['col-first','col-second'].forEach(cid=>{ document.querySelectorAll('#'+cid+' .wchip').forEach(chip=>push('Pronunciation_Drag',chip.dataset.word,cid==='col-first'?'first':'second',chip.dataset.correct===(cid==='col-first'?'first':'second'))); });
+
+  try {
+    const res=await fetch(SUPABASE_URL+'/rest/v1/student_answers',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
+      body:JSON.stringify(rows)
+    });
+    msg.textContent=res.ok?'✓ Homework submitted successfully!':'✗ Error — please try again.';
+  } catch(e){ msg.textContent='✗ Network error. Please try again.'; }
+}
+</script>
+</body>
+</html>
